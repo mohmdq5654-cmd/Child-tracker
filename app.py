@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import os
 
 import altair as alt
 import pandas as pd
@@ -118,6 +119,26 @@ def age_text(dob: dt.date, on: dt.date) -> str:
     if rest == 0:
         return f"{years} year{'s' if years != 1 else ''}"
     return f"{years} year{'s' if years != 1 else ''} {rest} month{'s' if rest != 1 else ''}"
+
+
+PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "photos")
+
+
+def slug_for(name: str) -> str:
+    cleaned = "".join(ch.lower() if ch.isalnum() else "-" for ch in name)
+    return "food-" + "-".join(part for part in cleaned.split("-") if part)[:48]
+
+
+def photo_for(name: str) -> str | None:
+    """A real photograph if one has been sourced for this item, else None."""
+    path = os.path.join(PHOTO_DIR, f"{slug_for(name)}.jpg")
+    return path if os.path.exists(path) else None
+
+
+def steps_of(text: str) -> list[str]:
+    """Split an instruction into the steps a parent actually does."""
+    parts = [part.strip() for part in text.replace("; ", ". ").split(". ")]
+    return [part for part in parts if part]
 
 
 def go(page: str) -> None:
@@ -558,10 +579,20 @@ elif st.session_state.page == "Activities":
         for col, activity in zip(row, stage["activities"][chunk_start:chunk_start + 2]):
             with col, st.container(border=True):
                 img_col, text_col = st.columns([1, 4])
-                img_col.image(f"assets/icons/{activity['icon']}.png", width=52)
-                text_col.markdown(f"**{activity['title']}**")
+                photo = photo_for(activity["title"])
+                if photo:
+                    img_col.image(photo, width=110)
+                else:
+                    img_col.image(f"assets/icons/{activity['icon']}.png", width=56)
+                text_col.markdown(f"#### {activity['title']}")
                 text_col.markdown(badges(activity["type"], activity["cost"]), unsafe_allow_html=True)
-                st.write(activity["how"])
+                parts = steps_of(activity["how"])
+                if len(parts) > 1:
+                    text_col.markdown("**How to do it**")
+                    for i, part in enumerate(parts, 1):
+                        text_col.markdown(f"{i}. {part}")
+                else:
+                    text_col.markdown(f"**How to do it:** {parts[0]}")
 
     st.divider()
 
@@ -588,25 +619,47 @@ elif st.session_state.page == "Activities":
                 st.write("Nothing in this group for this age.")
             for food in items:
                 with st.container(border=True):
-                    img_col, text_col = st.columns([1, 5])
-                    img_col.image(f"assets/icons/{food['icon']}.png", width=48)
-                    text_col.markdown(f"**{food['name']}**")
+                    img_col, text_col = st.columns([1, 4])
+                    photo = photo_for(food["name"])
+                    if photo:
+                        img_col.image(photo, width=110)
+                    else:
+                        img_col.image(f"assets/icons/{food['icon']}.png", width=56)
+                    text_col.markdown(f"#### {food['name']}")
                     text_col.markdown(
                         f"<span style='background:{COST_COLOURS[food['cost']]};color:#fff;"
                         f"padding:2px 8px;border-radius:9px;font-size:11px;font-weight:600'>"
                         f"{content.COST_TAGS[food['cost']][0]}</span>",
                         unsafe_allow_html=True,
                     )
-                    st.write(f"**How to make it:** {food['prep']}")
+                    parts = steps_of(food["prep"])
+                    if len(parts) > 1:
+                        text_col.markdown("**How to make it**")
+                        for i, part in enumerate(parts, 1):
+                            text_col.markdown(f"{i}. {part}")
+                    else:
+                        text_col.markdown(f"**How to make it:** {parts[0]}")
 
     st.divider()
-    col1, col2 = st.columns(2)
-    with col1:
-        st.subheader("🚧 Obstacles & challenges")
-        st.error(info["challenges"])
-    with col2:
-        st.subheader("🛠️ How to overcome them")
-        st.success(info["tips"])
+    st.subheader("🚧 What is hard at this age - and what helps")
+    obstacle = info["challenges"].replace("Obstacle:", "").strip()
+    tip = info["tips"].replace("How to overcome:", "").strip()
+    with st.container(border=True):
+        left, right = st.columns(2, gap="large")
+        with left:
+            st.markdown(
+                "<div style='font-size:12px;letter-spacing:.08em;color:#B23A48;"
+                "font-weight:700'>THE CHALLENGE</div>",
+                unsafe_allow_html=True,
+            )
+            st.markdown(f"#### {obstacle}")
+        with right:
+            st.markdown(
+                "<div style='font-size:12px;letter-spacing:.08em;color:#2E7D32;"
+                "font-weight:700'>WHAT HELPS</div>",
+                unsafe_allow_html=True,
+            )
+            st.write(tip)
 
 elif st.session_state.page == "Vaccinations":
     st.button("← Back to menu", on_click=go, args=("Menu",))
@@ -653,14 +706,6 @@ elif st.session_state.page == "Vaccinations":
             for item in vax["aftercare"]:
                 st.markdown(f"- {item}")
 
-            st.markdown("**Sources for this vaccine**")
-            for title, url, reviewed in vax["sources"]:
-                st.markdown(f"- [{title}]({url}) - {reviewed}")
-
-    st.divider()
-    st.subheader("Sources")
-    for src in vaccines.SCHEDULE_SOURCES:
-        st.markdown(f"- [{src['title']}]({src['url']}) - {src['detail']}")
     st.caption(
         "Vaccines that are not part of the national schedule are not listed here. "
         "If your doctor recommends one, follow their advice rather than this page."

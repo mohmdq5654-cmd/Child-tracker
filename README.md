@@ -181,10 +181,15 @@ than that, so the screen is usable in a household with very little money. The
 
 ### Images
 
-All 27 illustrations live in `assets/icons/` and are drawn in code by
-`tools/build_assets.py` (Pillow, 16x16 pixels upscaled 4x). Nothing is
-downloaded and nothing is hotlinked: the `placehold.co` URLs are gone. See
-`CREDITS.md` for the licence and for how to swap in real photographs later.
+Food items show a **real photograph** from Wikimedia Commons where one has been
+sourced and licence-checked, and a drawn pixel illustration where it has not.
+The photographs live in `assets/photos/`, with the file, author, licence and
+source URL for every one of them in `CREDITS.md`. Nothing is hotlinked and
+nothing is generated: if a photo could not be sourced cleanly the item keeps the
+illustration rather than a fake picture.
+
+The 27 illustrations live in `assets/icons/` and are drawn in code by
+`tools/build_assets.py` (Pillow, 16x16 pixels upscaled 4x).
 
 ## Vaccinations: where every line comes from
 
