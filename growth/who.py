@@ -77,6 +77,14 @@ def _lms_at(indicator: str, sex: str, age_months: float) -> tuple[float, float, 
     """L, M, S for a fractional age, linearly interpolated between months."""
     table = _load(indicator, sex)
     lo, hi = RANGES[indicator]
+    if age_months is None or not math.isfinite(age_months):
+        raise ValueError("age must be a finite number of months")
+    # A small tolerance absorbs floating-point edges; anything further out is a
+    # caller error and must not be scored against the wrong end of the table.
+    if age_months < lo - 0.5 or age_months > hi + 0.5:
+        raise ValueError(
+            f"{indicator} is published for {lo}-{hi} months; {age_months:.2f} is outside it"
+        )
     age = min(max(age_months, lo), hi)
     lower = int(math.floor(age))
     upper = int(math.ceil(age))
@@ -97,8 +105,8 @@ def value_at_z(indicator: str, sex: str, age_months: float, z: float) -> float:
 
 def zscore(indicator: str, sex: str, age_months: float, value: float) -> float:
     """WHO z-score for one measurement. Value is kg, cm or BMI depending."""
-    if value is None or value <= 0:
-        raise ValueError("measurement must be positive")
+    if value is None or not math.isfinite(value) or value <= 0:
+        raise ValueError("measurement must be a positive, finite number")
     L, M, S = _lms_at(indicator, sex, age_months)
 
     if abs(L) < 1e-9:
@@ -126,59 +134,91 @@ def percentile(z: float) -> float:
     return 100.0 * 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
+def _ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
+
+
 def percentile_label(z: float) -> str:
     p = percentile(z)
     if p < 0.1:
         return "<0.1st"
     if p > 99.9:
         return ">99.9th"
-    return f"{p:.0f}th" if p >= 1 else f"{p:.1f}th"
+    if p < 1:
+        return f"{p:.1f}th"
+    return _ordinal(int(round(p)))
 
 
 # WHO's own cut-offs. These are the published classification boundaries, not
 # thresholds invented here. Weight-for-age has no "overweight" category in WHO;
 # BMI-for-age is the indicator WHO uses above the median.
-_CUTS = {
-    "wfa": [
-        (-3.0, "Severely underweight"),
-        (-2.0, "Underweight"),
-        (2.0, "Within the usual range"),
-        (math.inf, "Above the usual range"),
-    ],
-    "lhfa": [
-        (-3.0, "Severely stunted"),
-        (-2.0, "Stunted"),
-        (math.inf, "Within the usual range"),
-    ],
-    "hfa": [
-        (-3.0, "Severely stunted"),
-        (-2.0, "Stunted"),
-        (math.inf, "Within the usual range"),
-    ],
-    "bfa": [
-        (-3.0, "Severely wasted"),
-        (-2.0, "Wasted"),
-        (1.0, "Within the usual range"),
-        (2.0, "Possible risk of overweight"),
-        (3.0, "Overweight"),
-        (math.inf, "Obese"),
-    ],
-    "bmi": [
-        (-3.0, "Severely wasted"),
-        (-2.0, "Wasted"),
-        (1.0, "Within the usual range"),
-        (2.0, "Possible risk of overweight"),
-        (3.0, "Overweight"),
-        (math.inf, "Obese"),
-    ],
+def classify(indicator: str, z: float) -> str:
+    """WHO's own category for a z-score.
+
+    WHO states its cut-offs as strict inequalities ("below -2", "above +1"), so
+    a measurement sitting exactly on a cut-off belongs to the inner, milder
+    band: exactly -2 z is not stunting, exactly +1 z is not overweight. Each
+    indicator is written out rather than driven by a shared table because the
+    under-5 and 5-19 references really do classify differently.
+    """
+    if indicator in ("lhfa", "hfa"):
+        if z < -3:
+            return "Severely stunted"
+        if z < -2:
+            return "Stunted"
+        if indicator == "hfa" and z > 3:
+            return "Very tall for age"
+        return "Within the usual range"
+
+    if indicator == "wfa":
+        if z < -3:
+            return "Severely underweight"
+        if z < -2:
+            return "Underweight"
+        if z > 2:
+            return "Above the usual range"
+        return "Within the usual range"
+
+    if indicator == "bfa":  # WHO 2006, under 5
+        if z < -3:
+            return "Severely wasted"
+        if z < -2:
+            return "Wasted"
+        if z > 3:
+            return "Obese"
+        if z > 2:
+            return "Overweight"
+        if z > 1:
+            return "Possible risk of overweight"
+        return "Within the usual range"
+
+    if indicator == "bmi":  # WHO 2007, 5-19
+        if z < -3:
+            return "Severe thinness"
+        if z < -2:
+            return "Thinness"
+        if z > 2:
+            return "Obese"
+        if z > 1:
+            return "Overweight"
+        return "Within the usual range"
+
+    raise ValueError(f"unknown indicator {indicator!r}")
+
+
+CUTOFF_TEXT = {
+    "wfa": "Under 5: weight-for-age below -2 z is underweight, below -3 z is severely underweight. Weight-for-age has no overweight category - WHO uses BMI-for-age above the median.",
+    "lhfa": "Under 5: height-for-age below -2 z is stunting, below -3 z is severe stunting.",
+    "bfa": "Under 5: BMI-for-age below -2 z is wasting, above +2 z is overweight, above +3 z is obese.",
+    "hfa": "5-19: height-for-age below -2 z is stunting, below -3 z is severe stunting. Above +3 z is very tall for age.",
+    "bmi": "5-19: BMI-for-age below -2 z is thinness, above +1 z is overweight, above +2 z is obese. The 5-19 thresholds are lower than the under-5 ones because this reference is classified differently.",
 }
 
 
-def classify(indicator: str, z: float) -> str:
-    for cut, label in _CUTS[indicator]:
-        if z < cut:
-            return label
-    return _CUTS[indicator][-1][1]
+def cutoff_text(indicator: str) -> str:
+    return CUTOFF_TEXT[indicator]
 
 
 def indicators_for(age_months: float) -> list[str]:
@@ -209,6 +249,52 @@ def curve(indicator: str, sex: str, start_month: int, end_month: int) -> list[di
     end = min(hi, int(end_month))
     rows = []
     for month in range(start, end + 1):
+        rows.append(
+            {
+                "month": month,
+                "p3": round(value_at_z(indicator, sex, month, -1.88079), 2),
+                "p15": round(value_at_z(indicator, sex, month, -1.03643), 2),
+                "p50": round(value_at_z(indicator, sex, month, 0.0), 2),
+                "p85": round(value_at_z(indicator, sex, month, 1.03643), 2),
+                "p97": round(value_at_z(indicator, sex, month, 1.88079), 2),
+            }
+        )
+    return rows
+
+
+# Families that cross the two WHO references at 60 months.
+FAMILY_TABLES = {
+    "weight": {0: "wfa"},
+    "height": {0: "lhfa", 61: "hfa"},
+    "bmi": {0: "bfa", 61: "bmi"},
+}
+
+
+def indicator_at(family: str, age_months: float) -> str | None:
+    """Which table covers this age for a family (height, bmi, weight)."""
+    tables = FAMILY_TABLES[family]
+    if age_months < 0:
+        return None
+    if age_months <= 60:
+        return tables[0]
+    return tables.get(61)
+
+
+def curve_spanning(family: str, sex: str, start_month: int, end_month: int) -> list[dict]:
+    """Percentile curves across the whole age range, not just one reference.
+
+    Height and BMI switch from the 2006 standards to the 2007 reference at 60
+    months. Plotting one table only would drop every point on the other side of
+    that line, so the curve is built month by month from whichever table covers
+    that month. There is a real, small step at the join (WHO measures length
+    before 24 months and standing height after), which the app explains on
+    screen.
+    """
+    rows = []
+    for month in range(max(0, int(start_month)), int(end_month) + 1):
+        indicator = indicator_at(family, month)
+        if indicator is None:
+            continue
         rows.append(
             {
                 "month": month,

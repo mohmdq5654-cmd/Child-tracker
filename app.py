@@ -100,12 +100,19 @@ DISCLAIMER = (
 # --------------------------------------------------------------------------- #
 
 def age_text(dob: dt.date, on: dt.date) -> str:
+    """Age as a parent would say it. Always floors: a child is 11 months old
+    until their first birthday, never "12 months" the day before it."""
+    days = (on - dob).days
+    if days < 0:
+        return "not born yet"
     months = who.age_in_months(dob, on)
+    if months < 3:
+        weeks = days // 7
+        if weeks < 1:
+            return f"{days} day{'s' if days != 1 else ''}"
+        return f"{weeks} week{'s' if weeks != 1 else ''}"
     years = int(months // 12)
-    rest = int(round(months - years * 12))
-    if rest == 12:
-        years += 1
-        rest = 0
+    rest = int(months - years * 12)
     if years == 0:
         return f"{rest} month{'s' if rest != 1 else ''}"
     if rest == 0:
@@ -118,10 +125,16 @@ def go(page: str) -> None:
 
 
 def nearest_age_label(dob: dt.date) -> str:
-    """Pick the closest entry on the Activities screen to the child's age."""
+    """The age band the child has actually reached.
+
+    Flooring, never rounding: an 11.5-month-old must land on 11 Months, not on
+    the 1 Year band, because the bands carry age-gated food rules (no juice and
+    no cow's milk as a drink under 12 months, solids from 6 months).
+    """
     months = who.age_in_months(dob, dt.date.today())
     labels = content.age_keys()
-    return min(labels, key=lambda lab: abs(content.age_label_to_months(lab) - months))
+    reached = [lab for lab in labels if content.age_label_to_months(lab) <= months]
+    return reached[-1] if reached else labels[0]
 
 
 def results_for(child: dict, measurement: dict) -> list[dict]:
@@ -165,15 +178,21 @@ def results_for(child: dict, measurement: dict) -> list[dict]:
     return out
 
 
-def growth_chart(child: dict, indicator: str, history: list[dict]) -> alt.LayerChart | None:
+def growth_chart(child: dict, family: str, history: list[dict]) -> alt.LayerChart | None:
+    """Chart one family (weight, height, bmi) across the whole age range.
+
+    The curve is built month by month from whichever WHO table covers that
+    month, so a history that crosses the 5th birthday keeps every point instead
+    of losing the ones on the other side of the switch.
+    """
     dob = dt.date.fromisoformat(child["dob"])
     sex = child["sex"]
-    lo, hi = who.RANGES[indicator]
+    lo, hi = (0, 60) if family == "weight" else (0, 228)
 
-    if indicator == "wfa":
+    if family == "weight":
         value_of = lambda m: m["weight_kg"]  # noqa: E731
         label, unit = "Weight", "kg"
-    elif indicator in ("lhfa", "hfa"):
+    elif family == "height":
         value_of = lambda m: m["height_cm"]  # noqa: E731
         label, unit = "Height", "cm"
     else:
@@ -192,6 +211,8 @@ def growth_chart(child: dict, indicator: str, history: list[dict]) -> alt.LayerC
         age_months = who.age_in_months(dob, dt.date.fromisoformat(m["measured_on"]))
         if age_months < lo or age_months > hi:
             continue
+        if who.indicator_at(family, age_months) is None:
+            continue
         points.append(
             {
                 "month": round(age_months, 1),
@@ -201,13 +222,20 @@ def growth_chart(child: dict, indicator: str, history: list[dict]) -> alt.LayerC
             }
         )
 
-    if points:
-        start = max(lo, int(min(p["month"] for p in points)) - 6)
-        end = min(hi, int(max(p["month"] for p in points)) + 6)
-    else:
-        start, end = lo, min(hi, lo + 24)
+    # Weight-for-age has no table past 60 months, so there is nothing to draw
+    # for an older child. Say so rather than showing an empty chart.
+    if family == "weight" and not points and history:
+        return None
 
-    curve = pd.DataFrame(who.curve(indicator, sex, start, end))
+    if points:
+        start_month = max(lo, int(min(p["month"] for p in points)) - 6)
+        end_month = min(hi, int(max(p["month"] for p in points)) + 6)
+    else:
+        start_month, end_month = lo, min(hi, lo + 24)
+
+    curve = pd.DataFrame(who.curve_spanning(family, sex, start_month, end_month))
+    if curve.empty:
+        return None
     long = curve.melt(id_vars="month", var_name="band", value_name="value")
     long["band"] = long["band"].str.upper()
 
@@ -278,9 +306,18 @@ if child is None:
 if st.session_state.page == "Profile":
     st.title("👶 Welcome to Child Growth Tracker")
     if child is None:
-        st.write("Set up one child profile to start. It is saved on this device, so it is still here after a refresh.")
+        st.write("Set up one child profile to start. It is saved on the machine that runs this app, so it is still here after a refresh.")
     else:
         st.write("Edit the profile. The measurements you have already saved are kept.")
+
+    st.warning(
+        "There is no login and only one profile. Everything is stored on the "
+        "server that runs this app: on a public deployment, anyone with the link "
+        "sees this child's name, date of birth and measurements, and can edit or "
+        "delete them, and a redeploy wipes them. Use it as a personal tool, not a "
+        "shared one.",
+        icon="⚠️",
+    )
 
     with st.form("profile_form"):
         col1, col2 = st.columns(2)
@@ -298,7 +335,7 @@ if st.session_state.page == "Profile":
         dob = st.date_input(
             "Date of birth",
             value=dt.date.fromisoformat(child["dob"]) if child else dt.date.today(),
-            min_value=dt.date(1990, 1, 1),
+            min_value=dt.date.today() - dt.timedelta(days=19 * 365),
             max_value=dt.date.today(),
             help="Age is calculated from this date, so you never type the age again.",
         )
@@ -353,7 +390,8 @@ elif st.session_state.page == "Growth":
 
     history = storage.measurements(child["id"])
 
-    with st.form("measurement_form", clear_on_submit=True):
+    form_version = st.session_state.get("form_version", 0)
+    with st.form(f"measurement_form_{form_version}"):
         st.subheader("Add a measurement")
         c1, c2, c3 = st.columns(3)
         measured_on = c1.date_input(
@@ -384,17 +422,20 @@ elif st.session_state.page == "Growth":
         submitted = st.form_submit_button("Save measurement", type="primary")
 
     if submitted:
-        if not weight and not height:
-            st.error("Enter a weight, a height, or both.")
-        elif measured_on < dob:
-            st.error("That date is before the child was born.")
-        else:
+        try:
             storage.add_measurement(
                 child["id"],
                 measured_on,
-                float(weight) if weight else None,
-                float(height) if height else None,
+                None if weight is None else float(weight),
+                None if height is None else float(height),
+                dob=dob,
             )
+        except ValueError as exc:
+            # The form keeps what was typed, so a correction is one edit away
+            # rather than a full re-entry.
+            st.error(str(exc))
+        else:
+            st.session_state["form_version"] = form_version + 1
             st.rerun()
 
     if not history:
@@ -422,26 +463,29 @@ elif st.session_state.page == "Growth":
                     st.markdown(f"**{card['class']}**")
                     st.caption(f"{card['value']:.2f} {card['unit']}")
 
-            st.caption(
-                "WHO cut-offs: height-for-age below -2 z is stunting; BMI-for-age "
-                "above +2 z is overweight, above +3 z is obese; weight-for-age below "
-                "-2 z is underweight. " + cards[0]["source"] + "."
-            )
+            st.caption(who.cutoff_text(cards[0]["indicator"]) + " " + cards[0]["source"] + ".")
 
         st.divider()
         st.subheader("Growth chart")
 
         tabs = st.tabs(["Weight", "Height", "BMI"])
-        chart_specs = [
-            ("Weight", "wfa"),
-            ("Height", "lhfa" if who.age_in_months(dob, latest_date) <= 60 else "hfa"),
-            ("BMI", "bfa" if who.age_in_months(dob, latest_date) <= 60 else "bmi"),
-        ]
-        for tab, (name, indicator) in zip(tabs, chart_specs):
+        for tab, family in zip(tabs, ["weight", "height", "bmi"]):
             with tab:
-                chart = growth_chart(child, indicator, history)
+                chart = growth_chart(child, family, history)
+                if chart is None:
+                    st.info(
+                        "WHO publishes weight-for-age only up to 5 years. From 5 "
+                        "years the BMI tab is the one to read: it is the indicator "
+                        "WHO uses for weight in older children."
+                    )
+                    continue
                 st.altair_chart(chart, theme="streamlit")
-                st.caption(f"{who.SOURCES[indicator]}. Lines are the WHO 3rd, 15th, 50th, 85th and 97th percentiles.")
+                st.caption(
+                    "Lines are the WHO 3rd, 15th, 50th, 85th and 97th percentiles. "
+                    "Height and BMI switch from the WHO 2006 standards to the 2007 "
+                    "reference at 5 years, so a score can shift slightly across that "
+                    "line even when the child has not changed."
+                )
 
         st.divider()
         st.subheader("History")
@@ -458,13 +502,16 @@ elif st.session_state.page == "Growth":
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
         with st.expander("Delete a measurement"):
-            labels = {
-                f"{m['measured_on']} · {m['weight_kg'] or '–'} kg · {m['height_cm'] or '–'} cm": m["id"]
+            labels = [
+                f"{m['measured_on']} · {m['weight_kg'] if m['weight_kg'] is not None else '–'} kg · "
+                f"{m['height_cm'] if m['height_cm'] is not None else '–'} cm"
                 for m in history
-            }
-            chosen = st.selectbox("Measurement", list(labels))
+            ]
+            chosen = st.selectbox(
+                "Measurement", range(len(labels)), format_func=lambda i: labels[i]
+            )
             if st.button("Delete"):
-                storage.delete_measurement(labels[chosen])
+                storage.delete_measurement(history[chosen]["id"])
                 st.rerun()
 
 elif st.session_state.page == "Activities":
@@ -618,3 +665,8 @@ elif st.session_state.page == "Vaccinations":
         "Vaccines that are not part of the national schedule are not listed here. "
         "If your doctor recommends one, follow their advice rather than this page."
     )
+
+else:
+    # Anything unexpected goes back to the menu rather than rendering a blank page.
+    st.session_state.page = "Menu"
+    st.rerun()

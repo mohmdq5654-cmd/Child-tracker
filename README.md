@@ -94,11 +94,24 @@ cut-offs instead of following the LMS curve into the tail, which is what WHO's
 own software does. Percentiles come from the normal distribution of the z-score.
 
 The classification labels are WHO's published cut-offs, not thresholds invented
-here:
+here. They are also **not the same in the two age ranges**, because WHO
+classifies the two references differently:
 
-- weight-for-age: below −2 z underweight, below −3 z severely underweight
-- height-for-age: below −2 z stunted, below −3 z severely stunted
-- BMI-for-age: below −2 z wasted, above +2 z overweight, above +3 z obese
+| Indicator | Age | Labels |
+| --- | --- | --- |
+| weight-for-age | 0-5 y | below -2 z underweight, below -3 z severely underweight. WHO has no overweight category here - BMI-for-age is the indicator above the median. |
+| height-for-age | 0-5 y | below -2 z stunted, below -3 z severely stunted |
+| height-for-age | 5-19 y | below -2 z stunted, below -3 z severely stunted, above +3 z very tall for age |
+| BMI-for-age | 0-5 y | below -2 z wasted, above +2 z overweight, above +3 z obese |
+| BMI-for-age | 5-19 y | below -2 z thinness, above +1 z overweight, above +2 z obese |
+
+The 5-19 BMI thresholds are deliberately lower than the under-5 ones. Applying
+the under-5 labels to a teenager would tell a 14-year-old at +1.5 z that they
+are in the usual range when WHO calls that overweight.
+
+Cut-offs are strict inequalities, as WHO states them: a measurement exactly on
+-2 z is not stunting and exactly on +1 z is not overweight. The tests pin that
+behaviour.
 
 A percentile is not a verdict. Half of healthy children are below the 50th
 percentile by definition, and one measurement is not a growth trend. The growth
@@ -119,7 +132,14 @@ What that means honestly:
   with it. A GitHub Codespace rebuild does the same.
 - There is **no login and no per-user isolation**. Everyone who opens a deployed
   copy of this app sees and edits the same child profile. That is fine for a
-  personal tool on your own machine and not fine for a public deployment.
+  personal tool on your own machine and not fine for a public deployment. The
+  profile screen says so, in the app, not only here.
+- Connections are opened per call and always closed, with WAL journalling and a
+  busy timeout, so two tabs (or two visitors) do not hit "database is locked".
+- Values are checked before they are stored: a weight outside 0.5-150 kg, a
+  height outside 25-220 cm, a date before birth or in the future, or a blank
+  measurement is refused with a sentence that says what to fix. The form keeps
+  what was typed so the correction is one edit.
 - To keep the data somewhere that survives, set `CHILD_TRACKER_DB` to a path on
   a mounted volume, or replace `storage.py` with a hosted database (Supabase or
   Postgres via `st.connection`) plus a login.
@@ -250,9 +270,10 @@ source and a decision, not a quiet edit.
    growth maths to `growth/who.py`, storage to `storage.py`. `app.py` is now UI
    only, which makes the maths testable — `tests/test_who.py` checks the tables
    against WHO's own printed SD values.
-8. **Version pin.** `streamlit==1.65.0`, because the deprecated
-   `use_container_width` parameter and the CSS that targets Streamlit's internal
-   `data-testid` attributes both depend on the version.
+8. **Version pins.** `streamlit==1.65.0`, `pandas==2.3.3`, `altair==6.2.2`. The
+   CSS targets Streamlit's internal `data-testid` attributes and the app imports
+   pandas and altair directly, so all three are declared rather than arriving
+   implicitly as Streamlit dependencies.
 
 ## Limits
 
