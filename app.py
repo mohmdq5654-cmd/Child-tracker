@@ -19,6 +19,7 @@ import pandas as pd
 import streamlit as st
 
 import content
+import development
 import nutrition
 import storage
 import vaccines
@@ -505,8 +506,10 @@ elif st.session_state.page == "Menu":
         row1[0].button("📊\nGrowth & Vitals", on_click=go, args=("Growth",), key="btn_growth")
         row1[1].button("🏃\nDiet & Activities", on_click=go, args=("Activities",), key="btn_act")
         row2 = st.columns(2, gap="medium")
-        row2[0].button("💉\nVaccinations", on_click=go, args=("Vaccinations",), key="btn_vax")
-        row2[1].button("👤\nProfile", on_click=go, args=("Profile",), key="btn_prof")
+        row2[0].button("🧠\nDevelopment", on_click=go, args=("Development",), key="btn_dev")
+        row2[1].button("💉\nVaccinations", on_click=go, args=("Vaccinations",), key="btn_vax")
+        row3 = st.columns(2, gap="medium")
+        row3[0].button("👤\nProfile", on_click=go, args=("Profile",), key="btn_prof")
 
 elif st.session_state.page == "Growth":
     dob = dt.date.fromisoformat(child["dob"])
@@ -640,6 +643,48 @@ elif st.session_state.page == "Growth":
             if st.button("Delete"):
                 storage.delete_measurement(history[chosen]["id"])
                 st.rerun()
+
+elif st.session_state.page == "Development":
+    dob = dt.date.fromisoformat(child["dob"])
+    st.button("← Back to menu", on_click=go, args=("Menu",))
+    st.title("🧠 Development")
+
+    labels = content.age_keys()
+    default_label = nearest_age_label(dob)
+    age_selection = st.selectbox(
+        "Age", labels, index=labels.index(default_label), key="dev_age"
+    )
+    entry = development.for_stage(content.AGE_TO_STAGE[age_selection])
+
+    st.caption(
+        f"{entry['label']} · what is developing, what helps, and when to ask a "
+        f"doctor. These are things most children can do - not a test to pass."
+    )
+
+    DOMAINS = [
+        ("🏃", "Physical", entry["physical"], "#2E7D32"),
+        ("🧩", "Mental", entry["mental"], "#1565C0"),
+        ("🤝", "Social", entry["social"], "#AD1457"),
+    ]
+    for icon, name, text, colour in DOMAINS:
+        with st.container(border=True):
+            st.markdown(
+                f"<div style='font-size:12px;letter-spacing:.08em;color:{colour};"
+                f"font-weight:700'>{icon} {name.upper()}</div>",
+                unsafe_allow_html=True,
+            )
+            st.write(text)
+
+    st.subheader("💚 What you can do")
+    for tip in entry["support"]:
+        st.markdown(f"- {tip}")
+
+    st.subheader("🩺 When to ask a doctor")
+    st.info(development.doctor_line(entry))
+    st.caption(
+        "Not a diagnosis and not a screening test. If something worries you, "
+        "say it at the next visit rather than waiting for the next milestone."
+    )
 
 elif st.session_state.page == "Activities":
     dob = dt.date.fromisoformat(child["dob"])

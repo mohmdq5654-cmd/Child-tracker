@@ -257,6 +257,31 @@ The screen keeps the app's existing framing: these are estimates and reference
 intakes, not a prescription, and a child who is losing weight or not eating
 needs a doctor rather than a calorie count.
 
+## Development: what is developing, and when to ask
+
+The Development screen shows one age band at a time: what is developing
+physically, mentally and socially, three things a parent can do that week, and
+the milestones most children have reached by that age, with the line that
+matters most - if several are missing, or a skill has gone backwards, raise it
+at the next visit.
+
+**Sources.** The milestones are the CDC *Learn the Signs. Act Early.* milestone
+checklists, 2025 edition, the revision that sets each milestone at the age 75
+percent or more of children reach it
+(`cdc.gov/act-early/media/pdfs/CDC_LTSAE-Checklists_2025_Eng_colors_PRINT.pdf`).
+The CDC groups them as social/emotional, language and communication, cognitive,
+and movement/physical; the app shows them as social, mental and physical, with
+language inside mental. The parenting guidance for 6-8 and 9-11 years and for
+12-14 and 15-17 years comes from CDC *Positive Parenting Tips*
+(`www2c.cdc.gov/podcasts/media/pdf/PosParenting_MidChildhood.pdf` and
+`PosParenting_Adolescence.pdf`); the tips for the younger bands are the
+"help your child learn and grow" pages of the same checklist pack. Every entry
+in `development.py` names the CDC age it was taken from in its `cdc_age` field.
+
+The screen is deliberately not a screening test and does not score a child. It
+gives a parent the words and the questions; the judgement belongs to a
+clinician. Nothing on it is a diagnosis, and it says so.
+
 ## Vaccinations: where every line comes from
 
 **The schedule** is Egypt's national childhood immunisation schedule, published
