@@ -19,6 +19,7 @@ import pandas as pd
 import streamlit as st
 
 import content
+import nutrition
 import storage
 import vaccines
 from growth import who
@@ -139,6 +140,114 @@ def steps_of(text: str) -> list[str]:
     """Split an instruction into the steps a parent actually does."""
     parts = [part.strip() for part in text.replace("; ", ". ").split(". ")]
     return [part for part in parts if part]
+
+
+
+# --------------------------------------------------------------------------- #
+# nutrition
+# --------------------------------------------------------------------------- #
+
+RECENT_WEIGHT_DAYS = 183  # use a weight recorded in the last six months
+
+
+def child_day(child: dict, stage_id: str) -> dict:
+    """Daily needs for this child.
+
+    Energy comes from the child's own weight when there is a recent
+    measurement, because the requirement scales with body size and age alone
+    does not capture that. Without one it falls back to the published age-band
+    range, and says so.
+    """
+    dob = dt.date.fromisoformat(child["dob"])
+    age_years = (dt.date.today() - dob).days / 365.25
+    weight = None
+    history = storage.measurements(child["id"])
+    if history:
+        latest = history[-1]
+        measured = dt.date.fromisoformat(latest["measured_on"])
+        if (dt.date.today() - measured).days <= RECENT_WEIGHT_DAYS:
+            weight = latest["weight_kg"]
+    day = nutrition.targets(stage_id, child["sex"], age_years, weight)
+    day["weight"] = weight
+    return day
+
+
+def _num(value, unit: str) -> str:
+    if value is None:
+        return "not set"
+    if isinstance(value, (int, float)):
+        value = round(value, 1)
+        value = int(value) if value == int(value) else value
+    return f"{value} {unit}"
+
+
+def nutrition_panel(child: dict, stage_id: str, day: dict) -> None:
+    """What this child needs in a day, and where the figures come from."""
+    st.subheader("🍽 What a day needs to cover at this age")
+    if day.get("kcal"):
+        low, high = day["kcal"]
+        if day.get("energy_source") == "measured":
+            st.markdown(
+                f"**Calories: about {low:,}-{high:,} kcal a day.** "
+                f"Worked out from the {day['weight']} kg weight on record and "
+                f"the child's age and sex, then a light to moderate activity "
+                f"range on top. It is an estimate, not a target to hit."
+            )
+        else:
+            st.markdown(
+                f"**Calories: about {low:,}-{high:,} kcal a day.** "
+                f"This is the published average for the age band. Add a "
+                f"measurement on the Growth screen and it will be worked out "
+                f"from this child's own weight instead."
+            )
+    else:
+        st.markdown(
+            "**Calories: no fixed target.** Milk feeds on demand at this age; "
+            "the nutrients below are what the milk is covering."
+        )
+
+    cols = st.columns(3)
+    cells = [
+        ("Protein", "protein_g", "g"),
+        ("Iron", "iron_mg", "mg"),
+        ("Calcium", "calcium_mg", "mg"),
+        ("Vitamin D", "vitamin_d_ug", "µg"),
+        ("Zinc", "zinc_mg", "mg"),
+        ("Vitamin A", "vitamin_a_ug", "µg"),
+        ("Vitamin C", "vitamin_c_mg", "mg"),
+        ("Fibre", "fibre_g", "g"),
+        ("Age band", "band", ""),
+    ]
+    for i, (label, key, unit) in enumerate(cells):
+        col = cols[i % 3]
+        value = day.get(key)
+        col.markdown(
+            f"<div style='font-size:12px;color:#666'>{label}</div>"
+            f"<div style='font-size:17px;font-weight:600'>"
+            f"{value if key == 'band' else _num(value, unit)}</div>",
+            unsafe_allow_html=True,
+        )
+    st.caption(
+        "Reference intakes for the age band, from WHO and FAO. Fibre is "
+        "worked out from the calorie figure. Not medical advice: if a child is "
+        "losing weight, very tired, or not eating, see a doctor rather than "
+        "counting calories."
+    )
+
+
+def nutrition_line(name: str, day: dict) -> str:
+    """One line per food item: calories per 100 g, and what it is good for."""
+    row = nutrition.food(name)
+    if not row:
+        return ""
+    kcal = row.get("kcal")
+    if kcal is None:
+        return ""
+    tags = nutrition.good_sources(name, day)
+    text = f"**≈{int(round(kcal))} kcal per 100 g**"
+    if tags:
+        text += " · good source of " + ", ".join(tags)
+    return text
 
 
 def go(page: str) -> None:
@@ -604,6 +713,9 @@ elif st.session_state.page == "Activities":
         "small enough to be safe."
     )
 
+    day = child_day(child, content.AGE_TO_STAGE[age_selection])
+    nutrition_panel(child, content.AGE_TO_STAGE[age_selection], day)
+
     categories = [
         ("breakfast", "🍳 Breakfast"),
         ("main", "🍲 Main meals"),
@@ -632,6 +744,9 @@ elif st.session_state.page == "Activities":
                         f"{content.COST_TAGS[food['cost']][0]}</span>",
                         unsafe_allow_html=True,
                     )
+                    line = nutrition_line(food["name"], day)
+                    if line:
+                        text_col.markdown(line)
                     parts = steps_of(food["prep"])
                     if len(parts) > 1:
                         text_col.markdown("**How to make it**")

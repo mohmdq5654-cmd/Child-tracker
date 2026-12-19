@@ -189,16 +189,6 @@
   "search_term": "glass of milk",
   "file": "assets/photos/food-milk-or-water.jpg"
  },
- "food-cooking-together": {
-  "title": "File:An African child playing in the kitchen.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "Abbyokeson",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAn_African_child_playing_in_the_kitchen.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7e/An_African_child_playing_in_the_kitchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "search_term": "child cooking kitchen",
-  "file": "assets/photos/food-cooking-together.jpg"
- },
  "food-no-pressure-to-finish": {
   "title": "File:Child eating pieces of pastry from a plate at a wooden table indoors.jpg",
   "licence": "CC BY 2.0",
@@ -708,5 +698,115 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/A_plate_of_jollof_rice_and_chicken.jpg/960px-A_plate_of_jollof_rice_and_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "search_term": "chicken rice plate",
   "file": "assets/photos/food-chicken-with-rice.jpg"
+ },
+ "food-baked-potato-with-cheese": {
+  "title": "File:Baked potato at Café Picnic.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "JIP",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABaked_potato_at_Caf%C3%A9_Picnic.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Baked_potato_at_Caf%C3%A9_Picnic.jpg/960px-Baked_potato_at_Caf%C3%A9_Picnic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Baked potato cheese",
+  "file": "assets/photos/food-baked-potato-with-cheese.jpg"
+ },
+ "food-boiled-egg": {
+  "title": "File:Boiled Egg - Crossection.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Ramesh NG",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABoiled_Egg_-_Crossection.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Boiled_Egg_-_Crossection.jpg/960px-Boiled_Egg_-_Crossection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Boiled egg",
+  "file": "assets/photos/food-boiled-egg.jpg"
+ },
+ "food-chopped-cucumber-and-tomato": {
+  "title": "File:Cucumber, Tomato and Avocado Salad.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Alabama Extension",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACucumber%2C_Tomato_and_Avocado_Salad.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Cucumber%2C_Tomato_and_Avocado_Salad.jpg/960px-Cucumber%2C_Tomato_and_Avocado_Salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Cucumber tomato salad",
+  "file": "assets/photos/food-chopped-cucumber-and-tomato.jpg"
+ },
+ "food-egg-well-cooked": {
+  "title": "File:Boiled Egg - Crossection.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Ramesh NG",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABoiled_Egg_-_Crossection.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Boiled_Egg_-_Crossection.jpg/960px-Boiled_Egg_-_Crossection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Boiled egg",
+  "file": "assets/photos/food-egg-well-cooked.jpg"
+ },
+ "food-eggs-any-way": {
+  "title": "File:Liat Portal for Foodie Disorder - Breakfast in Israel scrambled eggs with herbs and vegetables.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "HaJunkiyada",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALiat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Liat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Scrambled eggs",
+  "file": "assets/photos/food-eggs-any-way.jpg"
+ },
+ "food-fruit-puree": {
+  "title": "File:Banana Puree (6392338635).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Veganbaking.net from USA",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABanana_Puree_%286392338635%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Banana_Puree_%286392338635%29.jpg/960px-Banana_Puree_%286392338635%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Fruit puree",
+  "file": "assets/photos/food-fruit-puree.jpg"
+ },
+ "food-ful-medames-mashed": {
+  "title": "File:Breakfast in Cairo.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "H. Hakan Atik",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABreakfast_in_Cairo.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Ful medames",
+  "file": "assets/photos/food-ful-medames-mashed.jpg"
+ },
+ "food-iron-rich-puree": {
+  "title": "File:Green vegetable soup.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tiia Monto",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGreen_vegetable_soup.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Green_vegetable_soup.jpg/960px-Green_vegetable_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Vegetable puree",
+  "file": "assets/photos/food-iron-rich-puree.jpg"
+ },
+ "food-lentil-soup": {
+  "title": "File:20221217 lentil soup Katowice Panewniki.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Abraham",
+  "page": "https://commons.wikimedia.org/wiki/File%3A20221217_lentil_soup_Katowice_Panewniki.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20221217_lentil_soup_Katowice_Panewniki.jpg/960px-20221217_lentil_soup_Katowice_Panewniki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Lentil soup",
+  "file": "assets/photos/food-lentil-soup.jpg"
+ },
+ "food-lentil-soup-with-bread": {
+  "title": "File:20221217 lentil soup Katowice Panewniki.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Abraham",
+  "page": "https://commons.wikimedia.org/wiki/File%3A20221217_lentil_soup_Katowice_Panewniki.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20221217_lentil_soup_Katowice_Panewniki.jpg/960px-20221217_lentil_soup_Katowice_Panewniki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Lentil soup",
+  "file": "assets/photos/food-lentil-soup-with-bread.jpg"
+ },
+ "food-rice-with-vegetables-and-chicken": {
+  "title": "File:Broasted Chicken and Rice,.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "The Bangsawan",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABroasted_Chicken_and_Rice%2C.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Broasted_Chicken_and_Rice%2C.jpg/960px-Broasted_Chicken_and_Rice%2C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "Chicken rice vegetables",
+  "file": "assets/photos/food-rice-with-vegetables-and-chicken.jpg"
  }
 }

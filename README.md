@@ -151,8 +151,8 @@ The screen is organised by **developmental stage**, not by month, because a
 7-month-old and a 9-month-old do the same things. Eleven stages cover the 27
 ages the menu offers (0-1 month, 2-3 months, 4-6 months, 7-9 months, 10-12
 months, 1-2 years, 2-3 years, 3-5 years, 5-8 years, 8-12 years, 12-16 years).
-Every age shows the full set for its stage: **96 activities and 88 food items**
-in total, 8-9 of each per age.
+Every age shows the full set for its stage: **96 activities and 160 food items**
+in total, 12-15 of each per age.
 
 Each activity carries:
 
@@ -190,6 +190,72 @@ illustration rather than a fake picture.
 
 The 27 illustrations live in `assets/icons/` and are drawn in code by
 `tools/build_assets.py` (Pillow, 16x16 pixels upscaled 4x).
+
+### Nutrition on the food screen
+
+The food screen shows what a day needs to cover at the selected age, and what
+each item contributes. Every figure is traceable; none of the sources are shown
+in the app itself, they are listed here and in the docstring at the top of
+`nutrition.py`.
+
+**Calories for the child in front of you.** When the profile has a weight
+recorded in the last six months, the daily energy requirement is computed from
+it:
+
+- basal metabolic rate from the **Schofield equations**, the set adopted in
+  FAO/WHO/UNU (2004) *Human energy requirements*, Table 5.2, kcal/day with
+  weight W in kg:
+  boys `59.512W - 30.4` under 3, `22.706W + 504.3` for 3-10,
+  `17.686W + 658.2` for 10-18; girls `58.317W - 31.1`, `20.315W + 485.9`,
+  `13.384W + 692.6` for the same bands;
+- multiplied by a physical activity level: **1.4-1.5 under four years, 1.5-1.7
+  for four to nine, and 1.6-1.8 from ten**, because habitual activity rises
+  with age. FAO/WHO/UNU (2004) section 4.4.3 treats light and heavy lifestyles
+  as 15 percent below and above an average, and EFSA's 2013 dietary reference
+  values for energy use PAL 1.4 at 1-3 years and 1.4, 1.6 and 1.8 for older
+  children. The three bands reproduce the FAO/WHO/UNU Tables 4.2 and 4.3
+  figures inside their own range: a 4-5 year old boy at 17.7 kg comes out at
+  1,359-1,540 against FAO's 1,360, and a 14-15 year old girl at 52.1 kg at
+  2,224-2,502 against FAO's 2,449.
+
+The app shows the result as a range, labelled as an estimate, and names the
+weight it used. Height is not part of these equations: FAO/WHO/UNU kept the
+weight-only Schofield set for children, so height is not used to compute energy.
+Below the first birthday no calorie figure is computed at all, because milk is
+fed on demand and the equations do not describe that.
+
+**Without a recent weight** the screen falls back to the published age-band
+average: FAO/WHO/UNU (2004) Tables 4.2 and 4.3, taking the lowest and highest
+year inside each band so the figure is always a range. It says which of the two
+it used.
+
+**Protein, iron, calcium, vitamin D, zinc, vitamin A, vitamin C and fibre** come
+from WHO/FAO (2004) *Vitamin and mineral requirements in human nutrition*, 2nd
+edition, Appendix 1 (Table 1 minerals, Table 2 vitamins), with iron read at 10
+percent bioavailability, the column for a mixed cereal-based diet. Protein in
+grams a day is the WHO/FAO/UNU (2007) safe intake per kilogram multiplied by the
+reference weight for the band. Fibre is the Institute of Medicine (2005)
+adequate intake of 14 g per 1000 kcal, worked out from the calorie figure.
+
+**Per food item**, calories and nutrient values are per 100 g edible portion
+from the **National Nutrition Institute (NIN), Cairo, *Food Composition Tables
+for Egypt*, 2nd edition, 2006**. The rows used are in `data/nin_egypt.json`, each
+with the NIN table row number it came from, so a value can be checked against the
+printed table. Egyptian dishes are matched to their own rows - koshari to "Rice
+(Koshari)", ful medames to "Beans,broad (foal medames)", molokhia to "Jew s
+mallow,cooked" - rather than to a similar foreign dish.
+
+A food is tagged as a **good source** of a nutrient when 100 g of it provides at
+least 15 percent of the daily need for the age shown, the threshold used for
+nutrient content claims in EU regulation 1924/2006. A food with no row in the
+NIN table shows no figures at all rather than a number borrowed from another
+country's table; 74 of the 160 items are in that position, mostly the ones that
+are guidance rather than a plate of food ("water with meals", "no juice under
+12 months").
+
+The screen keeps the app's existing framing: these are estimates and reference
+intakes, not a prescription, and a child who is losing weight or not eating
+needs a doctor rather than a calorie count.
 
 ## Vaccinations: where every line comes from
 
