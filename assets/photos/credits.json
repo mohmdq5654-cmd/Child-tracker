@@ -39,16 +39,6 @@
   "search_term": "mashed potatoes",
   "file": "assets/photos/food-mashed-family-food.jpg"
  },
- "food-yoghurt-without-sugar": {
-  "title": "File:Lakh au yaourt.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "Cheikh cherif",
-  "page": "https://commons.wikimedia.org/wiki/File%3ALakh_au_yaourt.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/96/Lakh_au_yaourt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "search_term": "plain yogurt bowl",
-  "file": "assets/photos/food-yoghurt-without-sugar.jpg"
- },
  "food-water-with-meals": {
   "title": "File:Blue glass with carbonated water.jpg",
   "licence": "CC0",
@@ -488,5 +478,235 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Amsterdam%2C_playground_with_playing_children_at_the_city_square_Frederiksplein%3B_free_photo_by_Fons_Heijnsbroek%2C_january_2022.jpg/960px-Amsterdam%2C_playground_with_playing_children_at_the_city_square_Frederiksplein%3B_free_photo_by_Fons_Heijnsbroek%2C_january_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "search_term": "children running playing",
   "file": "assets/photos/activity-daily-20-minutes-of-movement.jpg"
+ },
+ "food-steamed-and-mashed-potato": {
+  "title": "File:20230120 Polish cuisine Hard-boiled eggs horseradish sauce pickled courgettes Mashed potatoes Panewniki.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Abraham",
+  "page": "https://commons.wikimedia.org/wiki/File%3A20230120_Polish_cuisine_Hard-boiled_eggs_horseradish_sauce_pickled_courgettes_Mashed_potatoes_Panewniki.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/20230120_Polish_cuisine_Hard-boiled_eggs_horseradish_sauce_pickled_courgettes_Mashed_potatoes_Panewniki.jpg/960px-20230120_Polish_cuisine_Hard-boiled_eggs_horseradish_sauce_pickled_courgettes_Mashed_potatoes_Panewniki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "mashed potatoes",
+  "file": "assets/photos/food-steamed-and-mashed-potato.jpg"
+ },
+ "food-scrambled-egg": {
+  "title": "File:Liat Portal for Foodie Disorder - Breakfast in Israel scrambled eggs with herbs and vegetables.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "HaJunkiyada",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALiat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Liat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Breakfast_in_Israel_scrambled_eggs_with_herbs_and_vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "scrambled eggs",
+  "file": "assets/photos/food-scrambled-egg.jpg"
+ },
+ "food-rice-with-lentil-soup": {
+  "title": "File:Curried Lentils with Potatoes on Rice (3899524434).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Mack Male from Edmonton, AB, Canada",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACurried_Lentils_with_Potatoes_on_Rice_%283899524434%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Curried_Lentils_with_Potatoes_on_Rice_%283899524434%29.jpg/960px-Curried_Lentils_with_Potatoes_on_Rice_%283899524434%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "rice and lentils",
+  "file": "assets/photos/food-rice-with-lentil-soup.jpg"
+ },
+ "food-mashed-sweet-potato": {
+  "title": "File:2020-11-26 04 25 29 A sample of Wegman's mashed sweet potato in the Dulles section of Sterling, Loudoun County, Virginia.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Famartin",
+  "page": "https://commons.wikimedia.org/wiki/File%3A2020-11-26_04_25_29_A_sample_of_Wegman%27s_mashed_sweet_potato_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/2020-11-26_04_25_29_A_sample_of_Wegman%27s_mashed_sweet_potato_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/960px-2020-11-26_04_25_29_A_sample_of_Wegman%27s_mashed_sweet_potato_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "mashed sweet potato",
+  "file": "assets/photos/food-mashed-sweet-potato.jpg"
+ },
+ "food-full-fat-yoghurt-with-mashed-peach": {
+  "title": "File:2019-01-31 21 29 47 A cup of Chobani Greek Yogurt with Peach on the Bottom after being mixed in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Famartin",
+  "page": "https://commons.wikimedia.org/wiki/File%3A2019-01-31_21_29_47_A_cup_of_Chobani_Greek_Yogurt_with_Peach_on_the_Bottom_after_being_mixed_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2019-01-31_21_29_47_A_cup_of_Chobani_Greek_Yogurt_with_Peach_on_the_Bottom_after_being_mixed_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "yogurt with peach",
+  "file": "assets/photos/food-full-fat-yoghurt-with-mashed-peach.jpg"
+ },
+ "food-small-cheese-sandwich": {
+  "title": "File:Bombay cheese sandwich.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Wind Hashira",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABombay_cheese_sandwich.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Bombay_cheese_sandwich.jpg/960px-Bombay_cheese_sandwich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "cheese sandwich",
+  "file": "assets/photos/food-small-cheese-sandwich.jpg"
+ },
+ "food-koshari-mild": {
+  "title": "File:Abu tariq koshari.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Morios",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAbu_tariq_koshari.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/960px-Abu_tariq_koshari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "koshari",
+  "file": "assets/photos/food-koshari-mild.jpg"
+ },
+ "food-banana-and-yoghurt": {
+  "title": "File:BananaYogurt.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Arthurfan828",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABananaYogurt.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/BananaYogurt.jpg/960px-BananaYogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "banana yogurt",
+  "file": "assets/photos/food-banana-and-yoghurt.jpg"
+ },
+ "food-ful-medames-with-bread": {
+  "title": "File:Breakfast in Cairo.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "H. Hakan Atik",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABreakfast_in_Cairo.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "ful medames bread",
+  "file": "assets/photos/food-ful-medames-with-bread.jpg"
+ },
+ "food-koshari-small-portion": {
+  "title": "File:Abu tariq koshari.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Morios",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAbu_tariq_koshari.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/960px-Abu_tariq_koshari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "koshari",
+  "file": "assets/photos/food-koshari-small-portion.jpg"
+ },
+ "food-boiled-egg-with-bread": {
+  "title": "File:-2019-12-06 Boiled egg with toasted soliders, Trimingham.JPG",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope. This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license. You are free: to share – to copy, distribute and transmit the work to remix – to adapt the work Under the following conditions: attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. share alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue",
+  "page": "https://commons.wikimedia.org/wiki/File%3A-2019-12-06_Boiled_egg_with_toasted_soliders%2C_Trimingham.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/-2019-12-06_Boiled_egg_with_toasted_soliders%2C_Trimingham.JPG/960px--2019-12-06_Boiled_egg_with_toasted_soliders%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "boiled egg bread",
+  "file": "assets/photos/food-boiled-egg-with-bread.jpg"
+ },
+ "food-dates-chopped-small": {
+  "title": "File:2019 Dates (48608157288).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Michael Gaylard from Horsham, UK",
+  "page": "https://commons.wikimedia.org/wiki/File%3A2019_Dates_%2848608157288%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2019_Dates_%2848608157288%29.jpg/960px-2019_Dates_%2848608157288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "dates fruit",
+  "file": "assets/photos/food-dates-chopped-small.jpg"
+ },
+ "food-ful-with-olive-oil-and-cumin": {
+  "title": "File:Breakfast in Cairo.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "H. Hakan Atik",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABreakfast_in_Cairo.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "ful medames",
+  "file": "assets/photos/food-ful-with-olive-oil-and-cumin.jpg"
+ },
+ "food-baked-fish-with-rice": {
+  "title": "File:Bengali Food Fish and Rice (মাছে-ভাতে বাঙ্গালী খাবার).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "HridoyKundu",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABengali_Food_Fish_and_Rice_%28%E0%A6%AE%E0%A6%BE%E0%A6%9B%E0%A7%87-%E0%A6%AD%E0%A6%BE%E0%A6%A4%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bengali_Food_Fish_and_Rice_%28%E0%A6%AE%E0%A6%BE%E0%A6%9B%E0%A7%87-%E0%A6%AD%E0%A6%BE%E0%A6%A4%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0%29.jpg/960px-Bengali_Food_Fish_and_Rice_%28%E0%A6%AE%E0%A6%BE%E0%A6%9B%E0%A7%87-%E0%A6%AD%E0%A6%BE%E0%A6%A4%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "fish with rice",
+  "file": "assets/photos/food-baked-fish-with-rice.jpg"
+ },
+ "food-yoghurt-with-a-little-honey": {
+  "title": "File:15- Papaya nixtamalizada, yogurt, helado de miel, limón cristalizado, miel (11398170486).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "City Foodsters",
+  "page": "https://commons.wikimedia.org/wiki/File%3A15-_Papaya_nixtamalizada%2C_yogurt%2C_helado_de_miel%2C_lim%C3%B3n_cristalizado%2C_miel_%2811398170486%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/15-_Papaya_nixtamalizada%2C_yogurt%2C_helado_de_miel%2C_lim%C3%B3n_cristalizado%2C_miel_%2811398170486%29.jpg/960px-15-_Papaya_nixtamalizada%2C_yogurt%2C_helado_de_miel%2C_lim%C3%B3n_cristalizado%2C_miel_%2811398170486%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "yogurt honey",
+  "file": "assets/photos/food-yoghurt-with-a-little-honey.jpg"
+ },
+ "food-koshari": {
+  "title": "File:Abu tariq koshari.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Morios",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAbu_tariq_koshari.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/960px-Abu_tariq_koshari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "koshari egyptian",
+  "file": "assets/photos/food-koshari.jpg"
+ },
+ "food-ful-medames": {
+  "title": "File:Breakfast in Cairo.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "H. Hakan Atik",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABreakfast_in_Cairo.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Breakfast_in_Cairo.jpg/960px-Breakfast_in_Cairo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "ful medames",
+  "file": "assets/photos/food-ful-medames.jpg"
+ },
+ "food-rice-with-grilled-chicken": {
+  "title": "File:Charcoal Grilled Chicken Leg Rice (Taiwan).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ralff Nestor Nacor",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACharcoal_Grilled_Chicken_Leg_Rice_%28Taiwan%29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Charcoal_Grilled_Chicken_Leg_Rice_%28Taiwan%29.jpg/960px-Charcoal_Grilled_Chicken_Leg_Rice_%28Taiwan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "grilled chicken rice",
+  "file": "assets/photos/food-rice-with-grilled-chicken.jpg"
+ },
+ "food-tomato-and-cucumber-salad": {
+  "title": "File:Cucumber, Tomato and Avocado Salad.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Alabama Extension",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACucumber%2C_Tomato_and_Avocado_Salad.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Cucumber%2C_Tomato_and_Avocado_Salad.jpg/960px-Cucumber%2C_Tomato_and_Avocado_Salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "tomato cucumber salad",
+  "file": "assets/photos/food-tomato-and-cucumber-salad.jpg"
+ },
+ "food-boiled-potatoes": {
+  "title": "File:Boiled, floury potatoes (5299865427).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "benjgibbs",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABoiled%2C_floury_potatoes_%285299865427%29.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/81/Boiled%2C_floury_potatoes_%285299865427%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "search_term": "boiled potatoes",
+  "file": "assets/photos/food-boiled-potatoes.jpg"
+ },
+ "food-eggs-with-bread": {
+  "title": "File:Cinnamon French Toast, 2 eggs scrambled, and a sweet potato pancake at Mason's Grill, Baton Rouge.jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Shoshanah",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACinnamon_French_Toast%2C_2_eggs_scrambled%2C_and_a_sweet_potato_pancake_at_Mason%27s_Grill%2C_Baton_Rouge.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cinnamon_French_Toast%2C_2_eggs_scrambled%2C_and_a_sweet_potato_pancake_at_Mason%27s_Grill%2C_Baton_Rouge.jpg/960px-Cinnamon_French_Toast%2C_2_eggs_scrambled%2C_and_a_sweet_potato_pancake_at_Mason%27s_Grill%2C_Baton_Rouge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "eggs toast",
+  "file": "assets/photos/food-eggs-with-bread.jpg"
+ },
+ "food-tuna-sandwich": {
+  "title": "File:Extremely Dry Tuna Sandwich.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Heelover",
+  "page": "https://commons.wikimedia.org/wiki/File%3AExtremely_Dry_Tuna_Sandwich.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Extremely_Dry_Tuna_Sandwich.jpg/960px-Extremely_Dry_Tuna_Sandwich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "tuna sandwich",
+  "file": "assets/photos/food-tuna-sandwich.jpg"
+ },
+ "food-chicken-with-rice": {
+  "title": "File:A plate of jollof rice and chicken.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Obaniyi covenant",
+  "page": "https://commons.wikimedia.org/wiki/File%3AA_plate_of_jollof_rice_and_chicken.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/A_plate_of_jollof_rice_and_chicken.jpg/960px-A_plate_of_jollof_rice_and_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "search_term": "chicken rice plate",
+  "file": "assets/photos/food-chicken-with-rice.jpg"
  }
 }
