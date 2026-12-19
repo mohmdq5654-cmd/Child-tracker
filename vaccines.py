@@ -34,6 +34,11 @@ SCHEDULE_SOURCES = [
         "detail": "Arabic, one page, published by UNICEF Egypt for the Ministry of Health and Population EPI programme.",
     },
     {
+        "title": "Ministry of Health statement on the routine schedule from day 1 to 18 months (Youm7, 17 December 2026)",
+        "url": "https://www.youm7.com/story/2026/12/17/7658630",
+        "detail": "Sets out the same schedule and adds the injectable polio (Salk) dose given with the pentavalent at 2, 4 and 6 months, which the UNICEF table does not show.",
+    },
+    {
         "title": "Ministry of Health statement on the 2026/2027 school vaccination programme (Youm7, 13 December 2026)",
         "url": "https://www.youm7.com/story/2026/12/13/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D9%83%D8%B4%D9%81-%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%AA%D8%B7%D8%B9%D9%8A%D9%85%D8%A7%D8%AA-%D8%B7%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-2026-2027-%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A6%D9%8A/7652574",
         "detail": "Quotes the Deputy Minister and the head of preventive medicine on the school programme.",
@@ -56,20 +61,20 @@ SCHEDULE = [
     },
     {
         "age": "2 months",
-        "given": "Pentavalent (diphtheria, pertussis, tetanus, hepatitis B, Hib), oral polio",
-        "note": "Pentavalent is an injection in the left thigh; polio is two drops by mouth.",
+        "given": "Pentavalent (diphtheria, pertussis, tetanus, hepatitis B, Hib), oral polio (Sabin), injectable polio (Salk)",
+        "note": "Pentavalent is an injection in the right thigh, the injectable polio in the left thigh, and the oral polio is two drops by mouth.",
         "panel": "pentavalent",
     },
     {
         "age": "4 months",
-        "given": "Pentavalent - 2nd dose, oral polio",
-        "note": "Same as the 2-month visit.",
+        "given": "Pentavalent - 2nd dose, oral polio, injectable polio",
+        "note": "Same as the 2-month visit: three vaccines at one appointment.",
         "panel": "pentavalent",
     },
     {
         "age": "6 months",
-        "given": "Pentavalent - 3rd dose, oral polio, vitamin A",
-        "note": "The last pentavalent dose. Vitamin A is given with the vaccines.",
+        "given": "Pentavalent - 3rd dose, oral polio, injectable polio, vitamin A",
+        "note": "The last pentavalent and injectable polio doses. Vitamin A is given with the vaccines.",
         "panel": "pentavalent",
     },
     {
@@ -80,13 +85,13 @@ SCHEDULE = [
     },
     {
         "age": "12 months",
-        "given": "MMR (measles, mumps, rubella), oral polio, vitamin A",
+        "given": "MMR (measles, mumps, rubella), oral polio - 5th dose, vitamin A 200,000 IU",
         "note": "MMR is injected under the skin of the right arm.",
         "panel": "mmr",
     },
     {
         "age": "18 months",
-        "given": "DTP booster (diphtheria, pertussis, tetanus), MMR, oral polio, vitamin A",
+        "given": "DTP booster (diphtheria, pertussis, tetanus), MMR booster, oral polio booster, vitamin A",
         "note": "The booster doses. MMR is injected under the skin of the right arm.",
         "panel": "dtp",
     },
@@ -239,7 +244,7 @@ VACCINES = {
 }
 
 NOT_COVERED = (
-    "BCG and oral polio are in the national schedule above, but this screen does "
+    "BCG and the polio vaccines are in the national schedule above, but this screen does "
     "not have a detail panel for them yet: no source for their side effects and "
     "aftercare has been checked for this app. They are not left out of the "
     "schedule - only out of the detail below. Ask the clinic for the leaflet."
