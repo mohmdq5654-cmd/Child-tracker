@@ -440,14 +440,6 @@ if st.session_state.page == "Profile":
     else:
         st.write("Edit the profile. The measurements you have already saved are kept.")
 
-    st.warning(
-        "There is no login and only one profile. Everything is stored on the "
-        "server that runs this app: on a public deployment, anyone with the link "
-        "sees this child's name, date of birth and measurements, and can edit or "
-        "delete them, and a redeploy wipes them. Use it as a personal tool, not a "
-        "shared one.",
-        icon="⚠️",
-    )
 
     with st.form("profile_form"):
         col1, col2 = st.columns(2)
@@ -485,6 +477,11 @@ if st.session_state.page == "Profile":
 
     if child is not None:
         st.button("← Back to menu", on_click=go, args=("Menu",))
+
+    st.caption(
+        "No login, one profile: anyone with this link can see this child's name, "
+        "date of birth and measurements, and can edit or delete them."
+    )
 
 elif st.session_state.page == "Menu":
     dob = dt.date.fromisoformat(child["dob"])
