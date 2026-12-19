@@ -1,0 +1,187 @@
+# Child Growth Tracker
+
+A small Streamlit app for parents: one child profile, a saved history of weight
+and height measurements, and WHO growth-standard z-scores and percentiles with
+a chart.
+
+This is a rewrite of the original single-file `app.py`. What changed and why is
+at the bottom.
+
+## Screens
+
+- **Menu** – four cards: Growth & Vitals, Diet & Activities, Vaccinations, Profile.
+- **Growth & Vitals** – add a measurement (date, weight, height), see it scored
+  against the WHO reference, see the history and a growth chart.
+- **Diet & Activities** – the original age-by-age milestones, activities and
+  diet content, unchanged apart from the juice fix below.
+- **Vaccinations** – the original schedule and aftercare text, unchanged.
+- **Profile** – child's name, date of birth and sex. Age is always calculated
+  from the date of birth.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The included `.devcontainer` already opens port 8501 and runs the app.
+
+Tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Growth data: exactly which WHO tables
+
+Every number in `growth/reference/` was copied out of a WHO published file. No
+value in this repository is estimated, interpolated by hand, or remembered.
+
+| File | Indicator | Ages | WHO source |
+| --- | --- | --- | --- |
+| `wfa_boys_0_5.csv`, `wfa_girls_0_5.csv` | Weight-for-age | 0–60 months | WHO Child Growth Standards (2006), weight-for-age, 0–5 years |
+| `lhfa_boys_0_5.csv`, `lhfa_girls_0_5.csv` | Length/height-for-age | 0–60 months | WHO Child Growth Standards (2006), length/height-for-age, 0–5 years |
+| `bfa_boys_0_5.csv`, `bfa_girls_0_5.csv` | BMI-for-age | 0–60 months | WHO Child Growth Standards (2006), BMI-for-age, 0–5 years |
+| `hfa_boys_5_19.csv`, `hfa_girls_5_19.csv` | Height-for-age | 61–228 months | WHO Growth Reference (2007), height-for-age, 5–19 years |
+| `bmi_boys_5_19.csv`, `bmi_girls_5_19.csv` | BMI-for-age | 61–228 months | WHO Growth Reference (2007), BMI-for-age, 5–19 years |
+
+Downloaded from:
+
+- https://www.who.int/tools/child-growth-standards/standards/weight-for-age
+  (`wfa_boys_0-to-5-years_zscores.xlsx`, `wfa_girls_0-to-5-years_zscores.xlsx`)
+- https://www.who.int/tools/child-growth-standards/standards/length-height-for-age
+  (`lhfa_boys_0-to-2-years_zscores.xlsx`, `lhfa_boys_2-to-5-years_zscores.xlsx`,
+  and the girls equivalents)
+- https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/body-mass-index-for-age/expanded-tables/
+  (`bfa-boys-zscore-expanded-tables.xlsx`, `bfa-girls-zscore-expanded-tables.xlsx`)
+- https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/height-for-age
+  (`hfa-boys-z-who-2007-exp.xlsx`, `hfa-girls-z-who-2007-exp.xlsx`)
+- https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age
+  (`bmi-boys-z-who-2007-exp.xlsx`, `bmi-girls-z-who-2007-exp.xlsx`)
+
+Notes on the extraction, so it can be checked:
+
+- Each CSV holds the WHO **L, M and S** columns per month of age and per sex.
+  Only those three columns are kept; the SD columns in the WHO files are
+  recomputed from them at runtime, which is also how the tests check the tables.
+- Length/height 0–5 is two WHO tables: months 0–23 come from the 0–2 years table
+  (recumbent length) and months 24–60 from the 2–5 years table (standing
+  height). WHO switches measurement at 24 months, which is why the two tables
+  differ by about 0.7 cm at the overlap. The app interpolates between months, so
+  ages between 23 and 24 months blend the two; the effect is under 0.2 SD.
+- BMI-for-age 0–5 is only published by WHO as a **daily** table (0–1856 days).
+  The CSV keeps one row per month, taken from the daily row nearest each month
+  boundary. BMI changes slowly, so the error is negligible, but it is a
+  resampling and it is stated here rather than hidden.
+- The WHO 5–19 weight-for-age reference (5–10 years) exists **only as PDF** on
+  WHO's site, with no machine-readable L, M, S. It is therefore **not** included.
+  From 5 years the app scores height-for-age and BMI-for-age, which is what WHO
+  recommends for this age group anyway. Weight-for-age stops at 60 months in the
+  app for that reason, not by accident.
+
+## How the numbers are computed
+
+WHO's LMS method (`growth/who.py`):
+
+```
+z = ((value / M) ** L - 1) / (L * S)     when L != 0
+z = ln(value / M) / S                    when L == 0
+```
+
+Past ±3 SD the app switches to WHO's linear extrapolation from the 2 SD and 3 SD
+cut-offs instead of following the LMS curve into the tail, which is what WHO's
+own software does. Percentiles come from the normal distribution of the z-score.
+
+The classification labels are WHO's published cut-offs, not thresholds invented
+here:
+
+- weight-for-age: below −2 z underweight, below −3 z severely underweight
+- height-for-age: below −2 z stunted, below −3 z severely stunted
+- BMI-for-age: below −2 z wasted, above +2 z overweight, above +3 z obese
+
+A percentile is not a verdict. Half of healthy children are below the 50th
+percentile by definition, and one measurement is not a growth trend. The growth
+screen says so in plain words.
+
+## Storage
+
+`storage.py` uses a single SQLite file, `data/child_tracker.db`, with two
+tables: `child` (one row: name, date of birth, sex) and `measurement` (date,
+weight, height).
+
+What that means honestly:
+
+- It **does** survive a browser refresh, a closed tab, and a restart of the
+  Streamlit server on the same machine.
+- It **does not** survive anything that wipes the disk. On Streamlit Community
+  Cloud every redeploy or reboot starts a fresh container, so the database goes
+  with it. A GitHub Codespace rebuild does the same.
+- There is **no login and no per-user isolation**. Everyone who opens a deployed
+  copy of this app sees and edits the same child profile. That is fine for a
+  personal tool on your own machine and not fine for a public deployment.
+- To keep the data somewhere that survives, set `CHILD_TRACKER_DB` to a path on
+  a mounted volume, or replace `storage.py` with a hosted database (Supabase or
+  Postgres via `st.connection`) plus a login.
+
+## Content that was left alone on purpose
+
+These are known issues in the original content. They were not changed here
+because fixing them means changing medical or dietary advice, which needs a
+source and a decision, not a quiet edit.
+
+- **The vaccination schedule is unverified.** It is seven hard-coded age bands
+  ending at 18 months, with no country and no source, and it is not tied to the
+  child's date of birth, so there are no due dates and no record of doses given.
+  It needs checking against Egypt's Ministry of Health schedule (or whichever
+  schedule applies) before a parent sees it. The screen now says this in the app
+  as well as here.
+- **Chamomile tea at 6 months and date-based sweeteners** in infancy are in the
+  original diet text with no source.
+- **Choking-hazard advice is inconsistent** in the original text: grapes are cut
+  lengthwise at 3 years but only "washed" at 8, and whole almonds, whole cherry
+  tomatoes and popcorn appear for ages where they are usually advised against.
+- **Calorie ranges are unsourced**, and the original code parsed them back out of
+  the display string with a regex.
+- **All 54 images are `placehold.co` placeholders** with no alt text, fetched
+  from the internet on every page load.
+
+## What changed from the original app
+
+1. **The growth engine.** The hand formulas and the hand-typed height table are
+   gone. Age comes from the date of birth, in fractional months; measurements
+   are scored with the WHO LMS tables above; the app shows z-score, percentile
+   and a WHO-labelled category instead of "Underweight / Shorter than average".
+   This also removes the `round(age)` bug that compared a 4.9-year-old against
+   the 5-year table and called a normal child short.
+2. **The infant milk prescription** (`150 ml × kg`, "every 4 hours") is not
+   shown any more. It was a rough rule of thumb presented as a feeding schedule.
+3. **Persistence.** Profile and measurements are saved in SQLite and drawn as a
+   chart. Refreshing no longer loses anything.
+4. **The menu.** The wheel CSS never applied, because Streamlit renders each
+   `st.markdown` and each `st.button` in its own container, so `.wheel-btn button`
+   matched nothing and the "wheels" were plain rectangles. The menu is now a
+   keyed-container card grid (`st.container(key="menu_grid")`), verified at
+   390 px wide, with no hover spin.
+5. **Escaping.** The child's name was interpolated into an `unsafe_allow_html`
+   heading. It is escaped now, and whitespace-only names are rejected.
+6. **Juice under 12 months.** The Drinks tab recommended diluted orange, apple,
+   guava, carrot and strawberry juice for 7–11 month olds while the same screen
+   warned that juice is not allowed under 1 year. The juice items were removed
+   for those ages; water and milk are unchanged, and nothing was invented to
+   replace them.
+7. **Structure.** The 437 lines of inline content moved to `content.py`, the
+   growth maths to `growth/who.py`, storage to `storage.py`. `app.py` is now UI
+   only, which makes the maths testable — `tests/test_who.py` checks the tables
+   against WHO's own printed SD values.
+8. **Version pin.** `streamlit==1.65.0`, because the deprecated
+   `use_container_width` parameter and the CSS that targets Streamlit's internal
+   `data-testid` attributes both depend on the version.
+
+## Limits
+
+- One child per installation. No accounts, no multi-child, no sharing.
+- English only.
+- No head circumference, weight-for-length or growth velocity — WHO publishes
+  tables for all of them, but this app only covers the three indicators above.
+- Not a medical device and not a diagnosis.
