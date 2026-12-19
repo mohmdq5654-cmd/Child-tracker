@@ -19,6 +19,7 @@ import streamlit as st
 
 import content
 import storage
+import vaccines
 from growth import who
 
 st.set_page_config(
@@ -564,25 +565,56 @@ elif st.session_state.page == "Vaccinations":
     st.button("← Back to menu", on_click=go, args=("Menu",))
     st.title("💉 Vaccination schedule & care")
     st.warning(
-        "Always consult your paediatrician. Normal symptoms usually settle within "
-        "24-48 hours."
+        "This is not a diagnosis and not medical advice. It is the national "
+        "schedule with each vaccine's published information. Always follow your "
+        "clinic, and see your paediatrician if anything worries you."
     )
     st.caption(
-        "This list is unchanged from the original app and has not yet been checked "
-        "against a national immunisation schedule (for example Egypt's Ministry of "
-        "Health schedule). Treat it as a reminder to ask your doctor, not as the "
-        "schedule itself."
+        "Schedule: Egypt's national childhood immunisation schedule, published by "
+        "UNICEF Egypt for the Ministry of Health and Population. Side effects and "
+        "aftercare: the NHS page for each vaccine, with its review date, listed "
+        "under each vaccine below."
     )
 
-    selected = st.selectbox("Vaccination age", list(content.VACCINE_SCHEDULE))
-    band = content.VACCINE_SCHEDULE[selected]
+    st.subheader("The schedule")
+    for row in vaccines.SCHEDULE:
+        with st.container(border=True):
+            age_col, given_col = st.columns([1, 2])
+            age_col.markdown(f"**{row['age']}**")
+            given_col.markdown(row["given"])
+            st.caption(row["note"])
 
-    st.subheader(f"Schedule for {selected}")
-    st.write(f"**Vaccines:** {band['vaccines']}")
-    st.info(f"🌡️ **Expected after vaccination:**\n\n{band['symptoms']}")
-    st.success(
-        f"**Home care for {child['name']}:**\n"
-        "- Apply cold compresses to the injection site.\n"
-        "- Offer plenty of fluids.\n"
-        "- Use paracetamol only if advised by a doctor."
+    st.caption(vaccines.NOT_COVERED)
+
+    st.divider()
+    st.subheader("Each vaccine in detail")
+    st.caption("Tap a vaccine to open it: what it protects against, when it is given, what to expect afterwards, and what means go to a doctor.")
+
+    for key, vax in vaccines.panels():
+        with st.expander(vax["name"], expanded=(key == "pentavalent")):
+            st.markdown(f"**Protects against:** {vax['protects']}")
+            st.markdown(f"**When it is given:** {vax['given']}")
+
+            st.markdown("**Common side effects**")
+            for item in vax["common"]:
+                st.markdown(f"- {item}")
+
+            st.markdown("**Serious side effects**")
+            st.markdown(vax["rare"])
+
+            st.markdown("**Aftercare in the first 48 hours**")
+            for item in vax["aftercare"]:
+                st.markdown(f"- {item}")
+
+            st.markdown("**Sources for this vaccine**")
+            for title, url, reviewed in vax["sources"]:
+                st.markdown(f"- [{title}]({url}) - {reviewed}")
+
+    st.divider()
+    st.subheader("Sources")
+    for src in vaccines.SCHEDULE_SOURCES:
+        st.markdown(f"- [{src['title']}]({src['url']}) - {src['detail']}")
+    st.caption(
+        "Vaccines that are not part of the national schedule are not listed here. "
+        "If your doctor recommends one, follow their advice rather than this page."
     )

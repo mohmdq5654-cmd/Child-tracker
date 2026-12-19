@@ -166,18 +166,52 @@ All 27 illustrations live in `assets/icons/` and are drawn in code by
 downloaded and nothing is hotlinked: the `placehold.co` URLs are gone. See
 `CREDITS.md` for the licence and for how to swap in real photographs later.
 
+## Vaccinations: where every line comes from
+
+**The schedule** is Egypt's national childhood immunisation schedule, published
+by UNICEF Egypt as "الجدول الزمني لتطعيمات الطفولة":
+https://www.unicef.org/egypt/media/11676/file (Arabic, one page, published for
+the Ministry of Health and Population EPI programme).
+
+The school-age rows were confirmed against the Ministry's own statement on the
+2026/2027 school programme, reported by Youm7 on 13 December 2026
+(https://www.youm7.com/story/2026/12/13/7652574): meningococcal AC in Grade 1
+primary and Grade 1 preparatory, and the adult diphtheria-tetanus (Td) in Grade 2
+and Grade 4 primary. The UNICEF table's school-age rows are an OCR of a printed
+table and are partly garbled, which is why the second source was needed.
+
+**Side effects and aftercare** come from the NHS page for that vaccine, copied
+rather than paraphrased, with the page's own review date shown in the app:
+
+| Vaccine | Source | Reviewed |
+| --- | --- | --- |
+| Hepatitis B | https://www.nhs.uk/vaccinations/hepatitis-b-vaccine/ | 19 March 2024 |
+| Pentavalent / 6-in-1 | https://www.nhs.uk/vaccinations/6-in-1-vaccine/ | 26 June 2023 |
+| MMR | https://www.nhs.uk/vaccinations/mmr-vaccine/ | 8 March 2024 |
+| DTP booster | https://www.nhs.uk/vaccinations/4-in-1-preschool-booster-vaccine/ | 13 December 2023 |
+| Meningococcal AC | https://www.nhs.uk/vaccinations/menacwy-vaccine/ | 28 February 2024 |
+| Td (diphtheria, tetanus) | https://www.nhs.uk/vaccinations/4-in-1-preschool-booster-vaccine/ | 13 December 2023 |
+
+What is **not** covered, on purpose:
+
+- **BCG** and **oral polio** are in the schedule but have no detail panel: no
+  verified source for their side effects and aftercare was used for this app, and
+  nothing was written from memory. The screen says so under the table.
+- **Pneumococcal and rotavirus** were in the old app's list and are **not** in
+  Egypt's national EPI schedule, so they were removed rather than left in a
+  schedule that is presented as the national one.
+- No dose, temperature threshold or medicine dose appears anywhere that is not
+  written on one of the pages above.
+
 ## Content that was left alone on purpose
 
 These are known issues in the original content. They were not changed here
 because fixing them means changing medical or dietary advice, which needs a
 source and a decision, not a quiet edit.
 
-- **The vaccination schedule is unverified.** It is seven hard-coded age bands
-  ending at 18 months, with no country and no source, and it is not tied to the
-  child's date of birth, so there are no due dates and no record of doses given.
-  It needs checking against Egypt's Ministry of Health schedule (or whichever
-  schedule applies) before a parent sees it. The screen now says this in the app
-  as well as here.
+- **The vaccination screen is now sourced** - see the Vaccinations section
+  above. It still has no due dates and no record of doses given, because it is
+  not tied to the child's date of birth yet.
 - **Chamomile tea at 6 months and date-based sweeteners** in infancy are in the
   original diet text with no source.
 - **Choking-hazard advice is inconsistent** in the original text: grapes are cut
