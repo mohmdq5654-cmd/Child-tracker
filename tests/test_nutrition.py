@@ -30,6 +30,17 @@ class TestEnergy(unittest.TestCase):
         self.assertAlmostEqual(under3, 58.317 * 12 - 31.1, places=1)
         self.assertAlmostEqual(over3, 20.315 * 12 + 485.9, places=1)
 
+    def test_stored_profile_sex_spelling_is_handled(self):
+        # storage.py stores 'Boy'/'Girl'; the equations must not care about case
+        self.assertEqual(nutrition.bmr("Boy", 4.0, 16.0),
+                         nutrition.bmr("boy", 4.0, 16.0))
+        self.assertNotEqual(nutrition.bmr("Boy", 4.0, 16.0),
+                            nutrition.bmr("Girl", 4.0, 16.0))
+        boy = nutrition.targets("s12_16y", "Boy")
+        girl = nutrition.targets("s12_16y", "Girl")
+        self.assertEqual(boy["iron_mg"], 19)
+        self.assertEqual(girl["iron_mg"], 31)
+
     def test_no_weight_means_no_computed_energy(self):
         self.assertIsNone(nutrition.energy_from_weight("boy", 5.0, None))
         self.assertIsNone(nutrition.energy_from_weight("boy", 5.0, 0))

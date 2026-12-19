@@ -113,11 +113,21 @@ def pal_range(age_years: float):
     return PAL_BANDS[-1][1]
 
 
+def _sex_key(sex: str) -> str:
+    """'Boy', 'boy', 'M', 'male' -> 'boy'; anything else -> 'girl'.
+
+    The stored profile uses 'Boy' and 'Girl'; the tables here are keyed 'boy'
+    and 'girl'. Normalising in one place means a capital letter can never
+    quietly hand a boy the girls' equations.
+    """
+    return "boy" if str(sex).strip().lower()[:1] == "b" else "girl"
+
+
 def bmr(sex: str, age_years: float, weight_kg: float) -> float | None:
     """Basal metabolic rate in kcal/day, or None if the inputs are unusable."""
     if not weight_kg or weight_kg <= 0 or age_years is None or age_years < 0:
         return None
-    table = SCHOFIELD.get("boy" if sex == "boy" else "girl")
+    table = SCHOFIELD[_sex_key(sex)]
     for limit, factor, offset in table:
         if age_years < limit:
             value = factor * weight_kg + offset
@@ -296,7 +306,7 @@ NUTRIENT_LABELS = {
 
 def _for_sex(value, sex: str):
     if isinstance(value, dict):
-        return value.get(sex)
+        return value.get(_sex_key(sex))
     return value
 
 
