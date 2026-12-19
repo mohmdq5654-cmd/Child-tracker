@@ -474,46 +474,89 @@ elif st.session_state.page == "Activities":
     labels = content.age_keys()
     default_label = nearest_age_label(dob)
     age_selection = st.selectbox("Age", labels, index=labels.index(default_label))
-    info = content.DEVELOPMENT_DATA[age_selection]
+    stage = content.stage_for_age(age_selection)
+    info = content.AGE_INFO[age_selection]
+
+    st.caption(
+        f"Age {age_selection} · {stage['label']} · "
+        f"{len(stage['activities'])} activities · {len(stage['foods'])} food ideas"
+    )
 
     st.markdown("### 🌟 What to expect")
     st.write(info["experiences"])
     st.divider()
 
+    st.subheader("🎨 Things to do together")
+    st.caption(
+        "Every activity is tagged by what it builds and by what it costs. "
+        "Free means nothing to buy, cheap means about the price of a loaf of bread."
+    )
+
+    TYPE_COLOURS = {"physical": "#2E7D32", "mental": "#1565C0", "social": "#AD1457"}
+    COST_COLOURS = {"free": "#2E7D32", "cheap": "#EF6C00", "any": "#6A1B9A"}
+
+    def badges(kind: str, cost: str) -> str:
+        return (
+            f"<span style='background:{TYPE_COLOURS[kind]};color:#fff;padding:2px 8px;"
+            f"border-radius:9px;font-size:11px;font-weight:600'>"
+            f"{content.TYPE_LABELS[kind][0]}</span> "
+            f"<span style='background:{COST_COLOURS[cost]};color:#fff;padding:2px 8px;"
+            f"border-radius:9px;font-size:11px;font-weight:600'>"
+            f"{content.COST_TAGS[cost][0]}</span>"
+        )
+
+    for chunk_start in range(0, len(stage["activities"]), 2):
+        row = st.columns(2, gap="medium")
+        for col, activity in zip(row, stage["activities"][chunk_start:chunk_start + 2]):
+            with col, st.container(border=True):
+                img_col, text_col = st.columns([1, 4])
+                img_col.image(f"assets/icons/{activity['icon']}.png", width=52)
+                text_col.markdown(f"**{activity['title']}**")
+                text_col.markdown(badges(activity["type"], activity["cost"]), unsafe_allow_html=True)
+                st.write(activity["how"])
+
+    st.divider()
+
+    st.subheader("🍎 Food, and how to make it")
+    st.caption(
+        "Each item has preparation a parent can follow, a cost tag, and the "
+        "infant rules this app already keeps: no juice and no honey under 12 "
+        "months, no added salt or sugar for infants, everything cut or mashed "
+        "small enough to be safe."
+    )
+
+    categories = [
+        ("breakfast", "🍳 Breakfast"),
+        ("main", "🍲 Main meals"),
+        ("snack", "🥨 Snacks"),
+        ("sweets", "🧁 Sweets"),
+        ("drinks", "🧃 Drinks"),
+    ]
+    tabs = st.tabs([label for _, label in categories])
+    for tab, (key, _) in zip(tabs, categories):
+        items = [f for f in stage["foods"] if f["category"] == key]
+        with tab:
+            if not items:
+                st.write("Nothing in this group for this age.")
+            for food in items:
+                with st.container(border=True):
+                    img_col, text_col = st.columns([1, 5])
+                    img_col.image(f"assets/icons/{food['icon']}.png", width=48)
+                    text_col.markdown(f"**{food['name']}**")
+                    text_col.markdown(
+                        f"<span style='background:{COST_COLOURS[food['cost']]};color:#fff;"
+                        f"padding:2px 8px;border-radius:9px;font-size:11px;font-weight:600'>"
+                        f"{content.COST_TAGS[food['cost']][0]}</span>",
+                        unsafe_allow_html=True,
+                    )
+                    st.write(f"**How to make it:** {food['prep']}")
+
+    st.divider()
     col1, col2 = st.columns(2)
     with col1:
-        st.subheader("🎨 Recommended activities")
-        st.success(info["activities"])
-        with st.expander("📷 Activity inspiration"):
-            st.image(info["activity_image"], width="stretch")
-
-        st.subheader("🍎 Diet plan")
-        st.info(f"**Daily calories:** {info['daily_calories']}")
-        tab1, tab2, tab3, tab4, tab5 = st.tabs(
-            ["🍳 Breakfast", "🍲 Main meals", "🥨 Snacks", "🧁 Sweets", "🧃 Drinks"]
-        )
-        with tab1:
-            st.write(info["breakfast"])
-        with tab2:
-            st.write(info["meals"])
-        with tab3:
-            st.write(info["snacks"])
-        with tab4:
-            st.write(info["sweets"])
-        with tab5:
-            st.write(info["juices"])
-            if "Month" in age_selection:
-                st.error(
-                    "No juice under 12 months, and no added sugar. Juice was removed "
-                    "from this age group's list for that reason."
-                )
-        st.markdown(f"**🧪 Key nutrients:** {info['nutritional_elements']}")
-        with st.expander("👩‍🍳 Food ideas"):
-            st.image(info["food_image"], width="stretch")
-
-    with col2:
         st.subheader("🚧 Obstacles & challenges")
         st.error(info["challenges"])
+    with col2:
         st.subheader("🛠️ How to overcome them")
         st.success(info["tips"])
 

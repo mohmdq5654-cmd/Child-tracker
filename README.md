@@ -12,8 +12,8 @@ at the bottom.
 - **Menu** – four cards: Growth & Vitals, Diet & Activities, Vaccinations, Profile.
 - **Growth & Vitals** – add a measurement (date, weight, height), see it scored
   against the WHO reference, see the history and a growth chart.
-- **Diet & Activities** – the original age-by-age milestones, activities and
-  diet content, unchanged apart from the juice fix below.
+- **Diet & Activities** – milestones per age, then 8-9 activities and 8 food
+  ideas for that age, each with an illustration, tags and instructions.
 - **Vaccinations** – the original schedule and aftercare text, unchanged.
 - **Profile** – child's name, date of birth and sex. Age is always calculated
   from the date of birth.
@@ -124,6 +124,48 @@ What that means honestly:
   a mounted volume, or replace `storage.py` with a hosted database (Supabase or
   Postgres via `st.connection`) plus a login.
 
+
+## Activities and food: what is on that screen
+
+The screen is organised by **developmental stage**, not by month, because a
+7-month-old and a 9-month-old do the same things. Eleven stages cover the 27
+ages the menu offers (0-1 month, 2-3 months, 4-6 months, 7-9 months, 10-12
+months, 1-2 years, 2-3 years, 3-5 years, 5-8 years, 8-12 years, 12-16 years).
+Every age shows the full set for its stage: **96 activities and 88 food items**
+in total, 8-9 of each per age.
+
+Each activity carries:
+
+- a **type** - Physical (movement, strength, coordination), Mental (attention,
+  language, problem solving) or Social (turn taking, imitation, feelings);
+- a **cost tag** - see below;
+- **what to do**, in one or two sentences a parent can act on today.
+
+Each food item carries a cost tag, a preparation method written as steps rather
+than a name, and the infant rules the app keeps: no juice and no honey under 12
+months, no added salt or sugar for infants, and everything cut, grated or mashed
+small enough not to choke on.
+
+### Cost tags
+
+| Tag | Meaning |
+| --- | --- |
+| **Free** | Nothing to buy. Uses what is already in the house or outdoors. |
+| **Cheap** | A small purchase, roughly the price of a loaf of bread or less. |
+| **Any budget** | Costs more, or needs something you may not already own. |
+
+The tags are set per item, not per age. Every stage has at least one free and
+one cheap activity and at least one free food, and most stages have far more
+than that, so the screen is usable in a household with very little money. The
+"any budget" items are extras, never the only option.
+
+### Images
+
+All 27 illustrations live in `assets/icons/` and are drawn in code by
+`tools/build_assets.py` (Pillow, 16x16 pixels upscaled 4x). Nothing is
+downloaded and nothing is hotlinked: the `placehold.co` URLs are gone. See
+`CREDITS.md` for the licence and for how to swap in real photographs later.
+
 ## Content that was left alone on purpose
 
 These are known issues in the original content. They were not changed here
@@ -143,8 +185,8 @@ source and a decision, not a quiet edit.
   tomatoes and popcorn appear for ages where they are usually advised against.
 - **Calorie ranges are unsourced**, and the original code parsed them back out of
   the display string with a regex.
-- **All 54 images are `placehold.co` placeholders** with no alt text, fetched
-  from the internet on every page load.
+- **The old `placehold.co` images are gone**, replaced by the drawn set in
+  `assets/icons/`.
 
 ## What changed from the original app
 
