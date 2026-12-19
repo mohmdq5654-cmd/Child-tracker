@@ -207,27 +207,23 @@ def nutrition_panel(child: dict, stage_id: str, day: dict) -> None:
             "the nutrients below are what the milk is covering."
         )
 
-    cols = st.columns(3)
-    cells = [
-        ("Protein", "protein_g", "g"),
-        ("Iron", "iron_mg", "mg"),
-        ("Calcium", "calcium_mg", "mg"),
-        ("Vitamin D", "vitamin_d_ug", "µg"),
-        ("Zinc", "zinc_mg", "mg"),
-        ("Vitamin A", "vitamin_a_ug", "µg"),
-        ("Vitamin C", "vitamin_c_mg", "mg"),
-        ("Fibre", "fibre_g", "g"),
-        ("Age band", "band", ""),
-    ]
-    for i, (label, key, unit) in enumerate(cells):
-        col = cols[i % 3]
-        value = day.get(key)
-        col.markdown(
-            f"<div style='font-size:12px;color:#666'>{label}</div>"
-            f"<div style='font-size:17px;font-weight:600'>"
-            f"{value if key == 'band' else _num(value, unit)}</div>",
-            unsafe_allow_html=True,
+    # He asked for the nutrient names only, no gram or milligram figures: the
+    # daily reference numbers were more precision than a parent needs on a food
+    # screen. The values stay in nutrition.py, with their sources.
+    chips = " ".join(
+        f"<span style='display:inline-block;background:#EEF5EF;color:#2E4A34;"
+        f"border-radius:12px;padding:4px 12px;margin:0 6px 6px 0;font-size:13px;"
+        f"font-weight:600'>{name}</span>"
+        for name in (
+            "Protein", "Iron", "Calcium", "Vitamin D", "Zinc",
+            "Vitamin A", "Vitamin C", "Fibre",
         )
+    )
+    st.markdown(
+        "<div style='font-size:12px;color:#666;margin-bottom:6px'>"
+        "What a day at this age needs to cover</div>" + chips,
+        unsafe_allow_html=True,
+    )
     st.caption(
         "Reference intakes for the age band, from WHO and FAO. Fibre is "
         "worked out from the calorie figure. Not medical advice: if a child is "

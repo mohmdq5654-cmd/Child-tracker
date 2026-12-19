@@ -183,6 +183,9 @@ than that, so the screen is usable in a household with very little money. The
 
 Food items show a **real photograph** from Wikimedia Commons where one has been
 sourced and licence-checked, and a drawn pixel illustration where it has not.
+At the time of writing that is 117 of the 147 distinct food items and 14 of the
+96 activities; `CREDITS.md` lists every item that still shows a drawing, by
+name, and every photograph with its author, licence and source.
 The photographs live in `assets/photos/`, with the file, author, licence and
 source URL for every one of them in `CREDITS.md`. Nothing is hotlinked and
 nothing is generated: if a photo could not be sourced cleanly the item keeps the
