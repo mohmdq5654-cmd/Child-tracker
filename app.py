@@ -124,14 +124,14 @@ def age_text(dob: dt.date, on: dt.date) -> str:
 PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "photos")
 
 
-def slug_for(name: str) -> str:
+def slug_for(name: str, kind: str = "food") -> str:
     cleaned = "".join(ch.lower() if ch.isalnum() else "-" for ch in name)
-    return "food-" + "-".join(part for part in cleaned.split("-") if part)[:48]
+    return kind + "-" + "-".join(part for part in cleaned.split("-") if part)[:48]
 
 
-def photo_for(name: str) -> str | None:
+def photo_for(name: str, kind: str = "food") -> str | None:
     """A real photograph if one has been sourced for this item, else None."""
-    path = os.path.join(PHOTO_DIR, f"{slug_for(name)}.jpg")
+    path = os.path.join(PHOTO_DIR, f"{slug_for(name, kind)}.jpg")
     return path if os.path.exists(path) else None
 
 
@@ -579,7 +579,7 @@ elif st.session_state.page == "Activities":
         for col, activity in zip(row, stage["activities"][chunk_start:chunk_start + 2]):
             with col, st.container(border=True):
                 img_col, text_col = st.columns([1, 4])
-                photo = photo_for(activity["title"])
+                photo = photo_for(activity["title"], "activity")
                 if photo:
                     img_col.image(photo, width=110)
                 else:
@@ -670,10 +670,9 @@ elif st.session_state.page == "Vaccinations":
         "clinic, and see your paediatrician if anything worries you."
     )
     st.caption(
-        "Schedule: Egypt's national childhood immunisation schedule, published by "
-        "UNICEF Egypt for the Ministry of Health and Population. Side effects and "
-        "aftercare: the NHS page for each vaccine, with its review date, listed "
-        "under each vaccine below."
+        "This is the national routine schedule, from birth to school age. Tap a "
+        "vaccine to open what it protects against, when it is given, and what to "
+        "expect afterwards."
     )
 
     st.subheader("The schedule")
